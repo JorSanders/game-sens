@@ -1,5 +1,5 @@
 /* ==========================================================================
-   game-sens — scoped sensitivity math, chart, and cross-game hipfire calculator
+   game-sens: scoped sensitivity math, chart, and cross-game hipfire calculator
    All math on this page comes from three formulas (F1, F2 in degrees,
    p = monitor-distance fraction 0..1):
 
@@ -33,20 +33,21 @@ const GROUPS = (() => {
   return [...byFov.values()].map((g) => ({ name: g.names.join(" / "), fov2: g.fov2 }));
 })();
 
-/* Dash patterns so chart series are never distinguished by color alone. */
+/* Dash patterns so chart series are never distinguished by color alone.
+   The colors keep 3:1 against both the light and the dark chart surface. */
 const DASH_PATTERNS = [[], [8, 4], [2, 3], [12, 4, 3, 4], [6, 6], [1, 4]];
-const HERO_COLORS = ["#0e918c", "#c4367a", "#1bc4b9", "#e8699a"];
+const HERO_COLORS = ["#0e918c", "#c4367a", "#9c7a00", "#6b7280"];
 
 const DEG = Math.PI / 180; // degrees -> radians
 
 /* ------------------------------ formulas -------------------------------- */
 
-/** Linear / FOV-ratio method — 100% monitor distance. */
+/** Linear / FOV-ratio method, 100% monitor distance. */
 function sensLinear(f1, f2) {
   return (f2 / f1) * 100;
 }
 
-/** Tangent method ("true 1:1") — 0% monitor distance. */
+/** Tangent method ("true 1:1"), 0% monitor distance. */
 function sensTangent(f1, f2) {
   return (Math.tan((f2 / 2) * DEG) / Math.tan((f1 / 2) * DEG)) * 100;
 }
@@ -150,10 +151,10 @@ function renderHipfireTable() {
     renderRow(hipBody, game.label + (key === hipBase.value ? " (base)" : ""), [
       sens.toFixed(3),
       sensCm.toFixed(3),
-      Number.isFinite(edpi) ? String(Math.round(edpi)) : "—",
+      Number.isFinite(edpi) ? String(Math.round(edpi)) : "n/a",
       proCell,
       fmt(fov) + "°",
-      Number.isFinite(cm) ? cm.toFixed(1) + " cm" : "—",
+      Number.isFinite(cm) ? cm.toFixed(1) + " cm" : "n/a",
     ], 0);
   }
 }
@@ -306,8 +307,8 @@ function buildHiddenTable() {
 
 /* ---------------------------- wire it all up ----------------------------- */
 
-// Rebuild chart theme colors when the OS color scheme flips.
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+// Rebuild chart theme colors when the OS color scheme flips or the header picker changes it.
+function applyChartTheme() {
   const theme = chartTheme();
   const all = [overviewChart].filter(Boolean);
   for (const chart of all) {
@@ -321,14 +322,16 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () 
     }
     chart.update("none");
   }
-});
+}
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyChartTheme);
+new MutationObserver(applyChartTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
 // The default table state is baked into the HTML (no layout shift, works
 // without JS). Re-render once in case the browser restored input values.
 renderHipfireTable();
 
 // Chart.js is loaded with `defer` before this script, so it's available here;
-// guard anyway in case the CDN is blocked — the page still works without it.
+// guard anyway in case the CDN is blocked, the page still works without it.
 if (typeof Chart !== "undefined") {
   buildCharts();
 } else {

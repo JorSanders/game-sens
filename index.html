@@ -1,45 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1:1 Aim: one sensitivity across Overwatch, CS2, Valorant, Apex, Marvel Rivals &amp; Deadlock</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1:1 aim: one mouse sensitivity across shooters and zooms</title>
   <meta name="description" content="How I got 1:1 aim across every game I play, with any weapon or zoom: my recommended settings, a cross-game calculator, the math, and per-game zoom values.">
   <link rel="canonical" href="https://game-sens.jor.dev/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- Open Graph -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="1:1 Aim: one sensitivity across Overwatch, CS2, Valorant, Apex, Marvel Rivals &amp; Deadlock">
-  <meta property="og:description" content="1:1 aim across every game, weapon, and zoom: my recommended settings, a cross-game calculator, and the math behind it.">
   <meta property="og:url" content="https://game-sens.jor.dev/">
-  <meta property="og:image" content="https://game-sens.jor.dev/favicon.svg">
+  <meta property="og:title" content="1:1 aim: one mouse sensitivity across shooters and zooms">
+  <meta property="og:description" content="How I got 1:1 aim across every game I play, with any weapon or zoom: my recommended settings, a cross-game calculator, the math, and per-game zoom values.">
+  <meta property="og:image" content="https://game-sens.jor.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="1:1 aim: how I got 1:1 aim across every game I play, with the jor.dev wordmark">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1:1 aim: one mouse sensitivity across shooters and zooms">
+  <meta name="twitter:description" content="How I got 1:1 aim across every game I play, with any weapon or zoom: my recommended settings, a cross-game calculator, the math, and per-game zoom values.">
+  <meta name="twitter:image" content="https://game-sens.jor.dev/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./brand/fonts/Montserrat-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/SpaceMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./brand/fonts/SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./brand/tokens.css">
+  <link rel="stylesheet" href="./brand/base.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./brand/theme.js"></script>
 
-  <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="1:1 Aim: one sensitivity across Overwatch, CS2, Valorant, Apex, Marvel Rivals &amp; Deadlock">
-  <meta name="twitter:description" content="1:1 aim across every game, weapon, and zoom: my recommended settings, a cross-game calculator, and the math behind it.">
-  <meta name="twitter:image" content="https://game-sens.jor.dev/favicon.svg">
-
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- JSON-LD structured data: TechArticle -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "1:1 Aim: one sensitivity across Overwatch, CS2, Valorant, Apex Legends, Marvel Rivals, and Deadlock",
-    "description": "How to get 1:1 aim across games, weapons, and zooms: mouse movement maps to degrees, the three interpretations of 1:1, the tangent math, per-game yaw values, and crosshair-exact zoom values where the community has measured them.",
-    "author": { "@type": "Person", "name": "game-sens" },
+    "@type": "Article",
+    "name": "1:1 aim: one mouse sensitivity across shooters and zooms",
+    "headline": "1:1 aim: one mouse sensitivity across shooters and zooms",
+    "url": "https://game-sens.jor.dev/",
     "mainEntityOfPage": "https://game-sens.jor.dev/",
+    "description": "How I got 1:1 aim across every game I play, with any weapon or zoom: my recommended settings, a cross-game calculator, the math, and per-game zoom values.",
+    "image": "https://game-sens.jor.dev/og-image.png",
+    "author": { "@type": "Person", "name": "Jor Sanders", "url": "https://jor.dev" },
     "about": ["Overwatch", "CS2", "Valorant", "Apex Legends", "Marvel Rivals", "Deadlock", "mouse sensitivity", "field of view", "ADS sensitivity", "eDPI"]
   }
   </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <h1>1:1 Aim</h1>
+<header class="site-header">
+  <a class="brand-link" href="https://jor.dev" aria-label="jor.dev">
+    <img class="only-light" src="./brand/logo/wordmark.svg" alt="jor.dev" />
+    <img class="only-dark" src="./brand/logo/wordmark-on-dark.svg" alt="jor.dev" />
+  </a>
+  <div class="theme-picker" role="group" aria-label="Color scheme">
+    <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>1:1 aim</h1>
   <p class="tagline">I achieved 1:1 aim across all the games I play, any weapon, any zoom.</p>
   <nav aria-label="Page sections">
     <ul>
@@ -55,9 +82,9 @@
       <li><a href="#disclaimer">Disclaimer</a></li>
     </ul>
   </nav>
-</header>
+</div>
 
-<main>
+<main id="main">
 
   <!-- ============================= SETTINGS ============================= -->
   <section id="my-recommendations" aria-labelledby="my-recommendations-h">
@@ -198,7 +225,7 @@
       sens, and DPI. The why behind this formula is explained in the rest of the
       page:
     </p>
-    <p class="formula" aria-label="sens 2 equals sens 1, times yaw 1 over yaw 2, times tangent of F2 over 2, divided by tangent of F1 over 2">
+    <p class="formula" role="math" aria-label="sens 2 equals sens 1, times yaw 1 over yaw 2, times tangent of F2 over 2, divided by tangent of F1 over 2">
       sens₂&nbsp;=&nbsp;sens₁&nbsp;×&nbsp;(yaw₁&nbsp;/&nbsp;yaw₂)&nbsp;×&nbsp;tan(F₂⁄2)&nbsp;/&nbsp;tan(F₁⁄2)
     </p>
 
@@ -343,7 +370,7 @@
       Your mouse turns centimeters into <strong>degrees of rotation</strong>. Your
       flat monitor turns degrees into <strong>pixels</strong> through a tangent:
     </p>
-    <p class="formula" aria-label="screen position equals viewing distance times the tangent of the angle">
+    <p class="formula" role="math" aria-label="screen position equals viewing distance times the tangent of the angle">
       screen&nbsp;position&nbsp;=&nbsp;distance&nbsp;×&nbsp;tan(angle)
     </p>
     <p>
@@ -498,6 +525,7 @@
 
     <div class="table-wrap">
       <table id="ow-table">
+        <caption>Exact 0% value per hero on 103 FOV.</caption>
         <thead>
           <tr>
             <th scope="col">Hero</th>
@@ -776,7 +804,18 @@
 
 </main>
 
+<footer class="site-footer">
+  <p>This is my write-up on 1:1 aim: one mouse sensitivity that feels the same in Overwatch, CS2, Valorant, Apex Legends, Marvel Rivals and Deadlock, hipfire and scoped. It has my settings, a cross-game sensitivity calculator with eDPI checks, the FOV and tangent math, per-game yaw values and zoom tables.</p>
+  <p>All scoped FOVs and zoom values are community measured, each table links its sources. The calculator runs in your browser, nothing leaves it.</p>
+  <p class="site-footer-tagline">Provided free of charge, without tracking. For the love of the game.</p>
+  <p class="site-footer-meta">
+    <span>Made by <a href="https://jor.dev">Jor Sanders</a></span>
+    <a href="https://github.com/JorSanders/game-sens">Source on GitHub</a>
+    <a href="https://github.com/JorSanders/game-sens/issues">Found a problem?</a>
+  </p>
+</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-<script src="js/app.js" defer></script>
+<script src="./js/app.js" defer></script>
 </body>
 </html>
