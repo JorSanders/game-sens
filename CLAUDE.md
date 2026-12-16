@@ -21,6 +21,7 @@
 
 - Frameworkless and buildless: plain HTML, CSS and JavaScript ES modules. No bundler, transpiler, preprocessor, framework or TypeScript. The repository is what GitHub Pages serves, from `main`, root folder.
 - Dev scripts with devDependencies are fine for generating data or assets. Commit their output. The site must work without running them.
+- Every site runs locally with `npm run dev`, a `package.json` script that serves it on the project's own port. Ports count up from 6700: a new project takes the next number after the highest one in the port list in the conventions README. The port is only for local, GitHub Pages serves everything on 443.
 - Runtime libraries are vendored in `vendor/` with their license. No npm runtime dependencies, no CDN script tags. Fonts are self hosted in `fonts/`.
 - Relative `./` paths everywhere except canonical, Open Graph and sitemap URLs.
 - Styling comes from the jor.dev brand: `tokens.css`, `base.css`, Montserrat for text, Space Mono for code and the logo, light and dark mode following the system. Content specific colors may stay.
@@ -36,3 +37,4 @@
 - All scoped FOV and zoom values are community derived. Every number on the page links its source, and a value only changes with a source.
 - The recommendations, the calculator data in `js/app.js` and the formulas in the README section "The math" describe the same thing. Change them together.
 - Chart.js is still loaded from cdnjs. It is on the list to vendor into `vendor/`, do not add more CDN tags.
+- Runs locally on port 6705 with `npm run dev`.

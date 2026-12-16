@@ -1,0 +1,7 @@
+{
+  "name": "game-sens",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 6705"
+  }
+}

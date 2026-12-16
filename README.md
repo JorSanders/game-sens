@@ -18,6 +18,14 @@ value tables with sources.
 
 No build step. Vanilla HTML + CSS + JS with relative paths.
 
+## Run locally
+
+```sh
+npm run dev
+```
+
+Then open http://localhost:6705.
+
 ## Files
 
 ```
