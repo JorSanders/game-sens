@@ -40,5 +40,5 @@
 - A static site about 1:1 aim across shooters, live at https://game-sens.jor.dev/.
 - All scoped FOV and zoom values are community derived. Every number on the page links its source, and a value only changes with a source.
 - The recommendations, the calculator data in `js/app.js` and the formulas in the README section "The math" describe the same thing. Change them together.
-- Chart.js is still loaded from cdnjs. It is on the list to vendor into `vendor/`, do not add more CDN tags.
+- Chart.js 4.4.1 is vendored in `vendor/` as-is, with its license next to it.
 - Runs locally on port 6705 with `npm run dev`.

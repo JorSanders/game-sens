@@ -331,12 +331,12 @@ new MutationObserver(applyChartTheme).observe(document.documentElement, { attrib
 renderHipfireTable();
 
 // Chart.js is loaded with `defer` before this script, so it's available here;
-// guard anyway in case the CDN is blocked, the page still works without it.
+// guard anyway in case it fails to load, the page still works without it.
 if (typeof Chart !== "undefined") {
   buildCharts();
 } else {
   document.getElementById("math").insertAdjacentHTML(
     "beforeend",
-    '<p class="fineprint">Chart could not load (Chart.js CDN unavailable). The rest of the page still works.</p>'
+    '<p class="fineprint">Chart could not load. The rest of the page still works.</p>'
   );
 }

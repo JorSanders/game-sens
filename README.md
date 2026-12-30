@@ -12,7 +12,7 @@ value tables with sources.
 - **Calculator**: enter any base game/sens/DPI (plus OW/Apex FOV and CS2 aspect ratio),
   get 0% matches for every game with a pro-eDPI range check.
 - **Write-up**: what 1:1 means, which 1:1 to pick, FOV, the formulas, yaw, eDPI.
-- **Chart**: the exact-1:1 curve per Overwatch scoped-FOV group (Chart.js from cdnjs).
+- **Chart**: the exact-1:1 curve per Overwatch scoped-FOV group (Chart.js, vendored).
 - **Zoom values**: per-game tables (Overwatch heroes, CS2 zoom levels, Valorant weapons,
   Apex optics, Marvel Rivals) with community sources.
 
@@ -32,6 +32,7 @@ Then open http://localhost:6705.
 index.html            the whole site (tables, calculator, chart, article, JSON-LD)
 css/style.css         styles on top of the brand tokens (responsive, light/dark, WCAG AA)
 js/app.js             hero data, formulas, calculator, Chart.js setup
+vendor/               Chart.js 4.4.1 with its license
 brand/                jor.dev brand copied by brand/scripts/install.sh: tokens.css, base.css, fonts/, logo/
 favicon.svg           the jor.dev icon, from brand/logo/icon.svg
 favicon.ico           32x32 icon from brand/logo/png/
