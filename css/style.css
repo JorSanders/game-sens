@@ -156,6 +156,7 @@ ul.fineprint {
   min-height: 2.5rem;
   padding: var(--space-2) var(--space-3);
   font: inherit;
+  font-size: max(16px, 1em);
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border-strong);

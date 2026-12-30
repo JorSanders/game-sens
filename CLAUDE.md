@@ -29,6 +29,7 @@
 - Styling comes from the jor.dev brand: `tokens.css`, `base.css`, Montserrat for text, Space Mono for code and the logo, light and dark mode following the system. Content specific colors may stay.
 - Every site starts with the shared header from the brand: the wordmark and the color scheme picker, with `brand/theme.js` loaded in the head. The resume is the exception.
 - Good a11y: semantic HTML, labeled form controls, aria attributes where needed (live regions, labelled sections), visible focus states, keyboard access, WCAG AA contrast in light and dark mode, and never rely on color alone to convey meaning.
+- Text in inputs, selects and textareas is at least 16px, otherwise mobile Safari zooms the page on focus. The brand `base.css` sets this, don't go below it.
 - Good SEO tags: title, meta description, canonical URL, Open Graph and Twitter cards, and JSON-LD structured data where it fits. Keep them in sync with the page content when it changes.
 - The page title is just the project name, the same in Open Graph, Twitter and JSON-LD. Keywords go in the meta description and the page text.
 
